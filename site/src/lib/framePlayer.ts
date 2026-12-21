@@ -70,7 +70,8 @@ export class FramePlayer {
       await this.decode(0);
       if (!this.bitmaps.has(0)) throw new Error("First frame could not be decoded");
     } catch {
-      this.onFailure?.();
+      // A player torn down mid-load (unmount, or React's dev double-mount) did not fail: stay silent.
+      if (!this.dead) this.onFailure?.();
       return;
     }
     this.draw();

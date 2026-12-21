@@ -6,11 +6,9 @@ import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, useGLT
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { editions } from "@/data/editions";
-import { subscribe } from "@/lib/director";
-import { P_FILM_END } from "@/data/story";
 
-const MODEL = "/models/xtreme-can.glb";
-const CAN_H = 0.146; // metres, as modelled
+const MODEL = "/models/xtreme/can.glb";
+const CAN_H = 1; // metres, as modelled
 const cssAccent = (hex: string) => new THREE.Color(hex);
 
 type Props = { selected: number; onSelect: (i: number) => void; onReady: () => void; reduced: boolean };
@@ -56,7 +54,7 @@ function useCans() {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
         m.castShadow = true;
-        if (m.name.startsWith("CanBody")) {
+        if (m.name === "CAN_BODY") {
           const p = new THREE.MeshPhysicalMaterial({
             map: gl[i],
             metalness: 0.5,
@@ -81,7 +79,7 @@ function Rig({ selected, onSelect, onReady, reduced }: Props) {
   const cans = useCans();
   const invalidate = useThree((st) => st.invalidate);
   const focus = useRef({ v: selected });
-  const enter = useRef({ v: reduced ? 1 : 0 });
+  const enter = useRef({ v: 1 });
   const groups = useRef<(THREE.Group | null)[]>([]);
   const glow = useRef<THREE.PointLight>(null);
   const pool = useRef<THREE.Mesh>(null);
@@ -102,18 +100,6 @@ function Rig({ selected, onSelect, onReady, reduced }: Props) {
       t2.kill();
     };
   }, [selected, reduced, invalidate]);
-
-  // the editions section's own scroll progress (shared director value) -> the stage settles in
-  useEffect(() => {
-    if (reduced) return;
-    return subscribe((p) => {
-      const e = Math.min(1, Math.max(0, (p - P_FILM_END) / 0.1));
-      if (Math.abs(e - enter.current.v) > 0.002) {
-        enter.current.v = e;
-        invalidate();
-      }
-    });
-  }, [reduced, invalidate]);
 
   useEffect(() => {
     const move = (ev: PointerEvent) => {
@@ -137,8 +123,8 @@ function Rig({ selected, onSelect, onReady, reduced }: Props) {
     const vh = 2 * Math.tan((cam.fov * Math.PI) / 360) * dist;
     const vw = vh * aspect;
     // featured can is sized from the stage height; neighbours are spaced from its width and the whole lineup is kept inside the stage
-    const base = Math.min((vh * (portrait ? 0.5 : 0.58)) / CAN_H, (vw * (portrait ? 0.3 : 0.17)) / (0.75 * 0.058));
-    const unit = 0.75 * 0.058 * base;
+    const base = Math.min((vh * (portrait ? 0.5 : 0.58)) / CAN_H, (vw * (portrait ? 0.3 : 0.17)) / (0.389));
+    const unit = 0.389 * base;
     const e = enter.current.v;
     // ease the pointer
     smooth.current.x += (pointer.current.x - smooth.current.x) * 0.08;
