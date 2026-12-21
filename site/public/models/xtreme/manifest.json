@@ -1,0 +1,283 @@
+{
+ "model": "/models/xtreme/can.glb",
+ "bytes": 727656,
+ "triangles": 20756,
+ "units": "normalized: can height = 1.0 (provisional 146 mm); glTF Y-up, base centre at origin, label front +Z",
+ "boundsGltf": {
+  "min": [
+   -0.1945,
+   0.0,
+   -0.1945
+  ],
+  "max": [
+   0.1945,
+   1.0,
+   0.1945
+  ]
+ },
+ "nodes": [
+  "BASE_RIM",
+  "CAN_BODY",
+  "INTERIOR",
+  "LID",
+  "RIVET",
+  "SCORE_PANEL",
+  "TAB",
+  "TAB_ISLAND",
+  "TOP_RIM"
+ ],
+ "printedMaterial": "M_PRINT_classic (CAN_BODY); swap map / metalnessMap+roughnessMap per edition",
+ "textureConvention": {
+  "flipY": false,
+  "basecolor": "sRGB",
+  "metalRoughness": "linear, G=roughness, B=metalness"
+ },
+ "rig": {
+  "TAB": {
+   "axis": "x",
+   "pivot": "node origin (rivet front edge)",
+   "openDeg": 52.0,
+   "positive": "ring end lifts"
+  },
+  "SCORE_PANEL": {
+   "axis": "x",
+   "pivot": "node origin (hinge)",
+   "positive": "panel pushed into the can"
+  },
+  "panelDegForTabDeg": [
+   [
+    0,
+    0.0
+   ],
+   [
+    2,
+    0.0
+   ],
+   [
+    4,
+    1.59
+   ],
+   [
+    6,
+    3.94
+   ],
+   [
+    8,
+    6.3
+   ],
+   [
+    10,
+    8.68
+   ],
+   [
+    12,
+    11.07
+   ],
+   [
+    14,
+    13.47
+   ],
+   [
+    16,
+    15.88
+   ],
+   [
+    18,
+    18.31
+   ],
+   [
+    20,
+    20.75
+   ],
+   [
+    22,
+    23.19
+   ],
+   [
+    24,
+    25.65
+   ],
+   [
+    26,
+    28.11
+   ],
+   [
+    28,
+    30.57
+   ],
+   [
+    30,
+    33.05
+   ],
+   [
+    32,
+    35.53
+   ],
+   [
+    34,
+    38.01
+   ],
+   [
+    36,
+    40.49
+   ],
+   [
+    38,
+    42.98
+   ],
+   [
+    40,
+    45.46
+   ],
+   [
+    42,
+    47.95
+   ],
+   [
+    44,
+    50.43
+   ],
+   [
+    46,
+    52.91
+   ],
+   [
+    48,
+    56.9
+   ],
+   [
+    50,
+    62.79
+   ],
+   [
+    52,
+    64.48
+   ]
+  ]
+ },
+ "variants": {
+  "classic": {
+   "name": "Classic XTREME",
+   "basecolor": "/textures/xtreme/classic_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/classic_metalrough.webp",
+   "basecolorBytes": 84128,
+   "metalRoughnessBytes": 44916,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 5.79,
+    "verticalVsHorizontalScale": 1.006,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 15.22
+   }
+  },
+  "green-maniac": {
+   "name": "Green Maniac",
+   "basecolor": "/textures/xtreme/green-maniac_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/green-maniac_metalrough.webp",
+   "basecolorBytes": 107576,
+   "metalRoughnessBytes": 45648,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 4.35,
+    "verticalVsHorizontalScale": 1.0004,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 16.28
+   }
+  },
+  "tropical-punch": {
+   "name": "Tropical Punch",
+   "basecolor": "/textures/xtreme/tropical-punch_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/tropical-punch_metalrough.webp",
+   "basecolorBytes": 100380,
+   "metalRoughnessBytes": 45414,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 4.27,
+    "verticalVsHorizontalScale": 0.9851,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 16.73
+   }
+  },
+  "rasp-and-furious": {
+   "name": "Rasp and Furious",
+   "basecolor": "/textures/xtreme/rasp-and-furious_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/rasp-and-furious_metalrough.webp",
+   "basecolorBytes": 88850,
+   "metalRoughnessBytes": 41774,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 4.35,
+    "verticalVsHorizontalScale": 1.0022,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 18.06
+   }
+  },
+  "xtremely-light": {
+   "name": "Xtremely Light",
+   "basecolor": "/textures/xtreme/xtremely-light_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/xtremely-light_metalrough.webp",
+   "basecolorBytes": 120372,
+   "metalRoughnessBytes": 87880,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 4.19,
+    "verticalVsHorizontalScale": 0.9579,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 18.18
+   }
+  },
+  "shrek-attack": {
+   "name": "Shrek Attack",
+   "basecolor": "/textures/xtreme/shrek-attack_basecolor.webp",
+   "metalRoughness": "/textures/xtreme/shrek-attack_metalrough.webp",
+   "basecolorBytes": 98870,
+   "metalRoughnessBytes": 48958,
+   "size": [
+    2048,
+    1536
+   ],
+   "status": "provisional-rear: front reconstructed from one pack shot; rear is a plain field",
+   "verifiedHalfAngleDeg": 68.0,
+   "reconstruction": {
+    "upscaleAtFront": 4.27,
+    "verticalVsHorizontalScale": 0.9859,
+    "verifiedFractionOfCircumference": 0.378,
+    "dropletPixelsReplacedPct": 15.38
+   }
+  }
+ },
+ "dimensionsStatus": "provisional: 146 mm height assumed (sleek 330 ml); diameter fitted to front pack shots",
+ "assetStatus": "approximate model: front-only source art, provisional rear, generic lid mechanism; not a finished commercial asset",
+ "importTest": {
+  "base_on_zero": true,
+  "height_is_1": true,
+  "centred": true,
+  "front_faces_minus_y_blender_plus_z_gltf": true,
+  "nodes_present": true
+ }
+}

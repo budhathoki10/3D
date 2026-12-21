@@ -65,8 +65,6 @@ export default function Film() {
 
     const sceneEls = Array.from(film.querySelectorAll<HTMLElement>("[data-scene]"));
     const items = Array.from(film.querySelectorAll<HTMLElement>("[data-ingredient]"));
-    const railBtns = Array.from(film.querySelectorAll<HTMLElement>("[data-rail]"));
-    const bar = film.querySelector<HTMLElement>(".rail__bar");
     const total = scenes.length;
 
     const unsub = subscribe((p) => {
@@ -85,12 +83,6 @@ export default function Film() {
         const k = sstep(INGREDIENT_START + i * INGREDIENT_STEP - 0.006, INGREDIENT_START + i * INGREDIENT_STEP + 0.01, p);
         el.style.setProperty("--k", k.toFixed(3));
       });
-      let active = 0;
-      scenes.forEach((s, i) => {
-        if (p >= s.from) active = i;
-      });
-      railBtns.forEach((b, i) => (i === active ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
-      if (bar) bar.style.setProperty("--p", String(Math.min(1, p / 0.85)));
       film.style.setProperty("--cue", String(1 - sstep(0.0, 0.035, p)));
     });
 
@@ -122,13 +114,6 @@ export default function Film() {
       player?.destroy();
     };
   }, []);
-
-  const goScene = (i: number) => {
-    const el = root.current;
-    if (!el) return;
-    const s = scenes[i];
-    scrollToFilmProgress(el, i === 0 ? 0 : s.from + (s.to - s.from) * 0.45);
-  };
 
   return (
     <section ref={root} id="film" className="film" aria-label="Xtreme Classic film: arrival, turn, open, inside the blend, release">
@@ -223,20 +208,6 @@ export default function Film() {
             </div>
           </div>
         </article>
-
-        <nav className="rail" aria-label="Film scenes">
-          <div className="rail__bar" aria-hidden="true" />
-          <ul>
-            {scenes.map((s, i) => (
-              <li key={s.id}>
-                <button type="button" data-rail className="rail__btn" onClick={() => goScene(i)} aria-label={`Go to scene ${s.n}: ${s.label}`}>
-                  <span className="rail__n" aria-hidden="true">{String(s.n).padStart(2, "0")}</span>
-                  <span className="rail__label" aria-hidden="true">{s.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </section>
   );

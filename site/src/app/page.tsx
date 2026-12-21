@@ -1,4 +1,4 @@
-import Film from "@/components/Film";
+import Experience from "@/components/Experience";
 import Editions from "@/components/Editions";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -9,7 +9,7 @@ export default function Page() {
       <a className="skip" href="#editions">Skip to the editions</a>
       <SiteHeader />
       <main>
-        <Film />
+        <Experience />
         <Editions />
       </main>
       <SiteFooter />
